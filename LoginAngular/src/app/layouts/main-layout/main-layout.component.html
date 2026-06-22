@@ -1,0 +1,66 @@
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            LoginAngular
+
+        </div>
+
+        <nav class="menu">
+
+            <a routerLink="/app/dashboard">
+
+                Dashboard
+
+            </a>
+
+            <a routerLink="/app/profile">
+
+                Profile
+
+            </a>
+
+            <a routerLink="/app/change-password">
+
+                Change Password
+
+            </a>
+
+            <a routerLink="/app/users">
+
+                Users
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <div class="content-wrapper">
+
+        <header class="topbar">
+
+            <div>
+
+                Welcome
+            </div>
+
+            <button class="logout-btn">
+
+                Logout
+
+            </button>
+
+        </header>
+
+        <main class="content">
+
+            <router-outlet></router-outlet>
+
+        </main>
+
+    </div>
+
+</div>

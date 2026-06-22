@@ -1,0 +1,23 @@
+/* You can add global styles to this file, and also import other style files */
+@import './ThemeStyle/variables.css';
+@import './ThemeStyle/forms.css';
+@import './ThemeStyle/buttons.css';
+@import './ThemeStyle/layout.css';
+@import './ThemeStyle/auth.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:
+        Inter,
+        Segoe UI,
+        sans-serif;
+
+    background:var(--background-color);
+}          

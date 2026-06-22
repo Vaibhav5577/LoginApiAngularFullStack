@@ -1,0 +1,25 @@
+.btn-primary{
+
+    width:100%;
+
+    border:none;
+
+    padding:12px;
+
+    cursor:pointer;
+
+    border-radius:var(--radius-md);
+
+    background:var(--primary-color);
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+}
+
+.btn-primary:hover{
+
+    background:var(--primary-hover);
+}

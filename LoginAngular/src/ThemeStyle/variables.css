@@ -1,0 +1,44 @@
+:root{
+
+    /* Brand */
+
+    --primary-color:#2563eb;
+    --primary-hover:#1d4ed8;
+
+    --success-color:#16a34a;
+    --danger-color:#dc2626;
+    --warning-color:#f59e0b;
+
+    /* Background */
+
+    --background-color:#f8fafc;
+    --surface-color:#ffffff;
+
+    /* Text */
+
+    --text-primary:#1e293b;
+    --text-secondary:#64748b;
+
+    /* Border */
+
+    --border-color:#e2e8f0;
+
+    /* Radius */
+
+    --radius-sm:6px;
+    --radius-md:10px;
+    --radius-lg:14px;
+
+    /* Shadow */
+
+    --shadow-md:
+        0 10px 25px rgba(0,0,0,0.08);
+
+    /* Spacing */
+
+    --spacing-xs:4px;
+    --spacing-sm:8px;
+    --spacing-md:16px;
+    --spacing-lg:24px;
+    --spacing-xl:32px;
+}
