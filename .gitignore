@@ -81,3 +81,4 @@ publish/
 
 *.tmp
 *.temp
+/LoginAngularApi/appsettings.json

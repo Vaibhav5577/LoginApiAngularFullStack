@@ -20,7 +20,7 @@ namespace LoginAngularApi.Controllers
         {
             try
             {
-                await _emailService.SendEmailAsync("vaibhavpatil455577@gmail.com", "Test Email", "<h2>Hello from LoginAngular</h2>");
+                await _emailService.SendEmailAsync("vaibhavpatil455577@gmail.com", "Test Email", "<h2>Email from LoginAngular</h2>");
 
                 return Ok(new { Message = "Email sent successfully." });
             }
