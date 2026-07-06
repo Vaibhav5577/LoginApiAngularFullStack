@@ -11,6 +11,9 @@ namespace LoginAngularApi.DTOs.User
         public string LastName { get; set; } = string.Empty;
 
         [Required]
+        public string UserEmail { get; set; } = string.Empty;
+
+        [Required]
         public string MobileNumber { get; set; } = string.Empty;
     }
 }

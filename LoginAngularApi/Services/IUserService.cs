@@ -17,6 +17,10 @@ namespace LoginAngularApi.Services
 
         Task ChangePasswordAsync(Guid userId,ChangePasswordDto request);
 
+        Task SendChangePasswordOtpAsync(Guid userId);
+
+        Task VerifyChangePasswordOtpAsync(Guid userId,string otp);
+
         Task ForgotPasswordAsync(string email);
 
         Task ResetPasswordAsync(ResetPasswordDto request);

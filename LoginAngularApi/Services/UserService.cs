@@ -4,6 +4,7 @@ using LoginAngularApi.Middleware.Exceptions;
 using LoginAngularApi.Models.Enums;
 using LoginAngularApi.Models.LoginModels;
 using LoginAngularApi.Repository;
+using Microsoft.EntityFrameworkCore;
 
 namespace LoginAngularApi.Services
 {
@@ -11,11 +12,13 @@ namespace LoginAngularApi.Services
     {
         private readonly IUserRepository _userRepository;
         private readonly ITokenService _tokenService;
+        private readonly IEmailService _emailService;
 
-        public UserService(IUserRepository userRepository, ITokenService tokenService)
+        public UserService(IUserRepository userRepository, ITokenService tokenService, IEmailService emailService)
         {
             _userRepository = userRepository;
             _tokenService = tokenService;
+            _emailService = emailService;
         }
 
         public async Task RegisterAsync(RegisterRequestDto request)
@@ -179,7 +182,7 @@ namespace LoginAngularApi.Services
             };
         }
 
-        public async Task ChangePasswordAsync(Guid userId, ChangePasswordDto request)
+        public async Task ChangePasswordAsync(Guid userId,ChangePasswordDto request)
         {
             var user = await _userRepository.GetByIdAsync(userId);
 
@@ -188,7 +191,7 @@ namespace LoginAngularApi.Services
                 throw new NotFoundException("User not found.");
             }
 
-            var currentPasswordValid = BCrypt.Net.BCrypt.Verify(request.CurrentPassword, user.Password);
+            var currentPasswordValid = BCrypt.Net.BCrypt.Verify(request.CurrentPassword,user.Password);
 
             if (!currentPasswordValid)
             {
@@ -200,11 +203,51 @@ namespace LoginAngularApi.Services
                 throw new ValidationException("New password and confirm password do not match.");
             }
 
+            var emailOtp = await _emailService.GetVerifiedOtpAsync(user.UserEmail,request.Otp);
+
+            if (emailOtp == null)
+            {
+                throw new ValidationException("Invalid or expired OTP.");
+            }
+
             user.Password = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
+
+            emailOtp.IsUsed = true;
+
+            await _userRepository.RevokeAllRefreshTokensAsync(userId);
 
             await _userRepository.UpdateAsync(user);
 
             await _userRepository.SaveAsync();
+        }
+
+        public async Task SendChangePasswordOtpAsync(Guid userId)
+        {
+            var user = await _userRepository.GetByIdAsync(userId);
+
+            if (user == null)
+            {
+                throw new NotFoundException("User not found.");
+            }
+
+            await _emailService.GenerateOtpAsync(user.UserEmail);
+        }
+
+        public async Task VerifyChangePasswordOtpAsync(Guid userId,string otp)
+        {
+            var user = await _userRepository.GetByIdAsync(userId);
+
+            if (user == null)
+            {
+                throw new NotFoundException("User not found.");
+            }
+
+            var result = await _emailService.VerifyOtpAsync(user.UserEmail,otp);
+
+            if (!result)
+            {
+                throw new ValidationException("Invalid or expired OTP.");
+            }
         }
 
         public async Task UpdateProfileAsync(Guid userId, UpdateUserDto request)
@@ -218,6 +261,7 @@ namespace LoginAngularApi.Services
 
             user.FirstName = request.FirstName;
             user.LastName = request.LastName;
+            user.UserEmail = request.UserEmail;
             user.MobileNumber = request.MobileNumber;
 
             await _userRepository.UpdateAsync(user);
@@ -302,39 +346,33 @@ namespace LoginAngularApi.Services
                 throw new NotFoundException("User not found.");
             }
 
-            user.PasswordResetToken = Guid.NewGuid().ToString();
-
-            user.PasswordResetTokenExpiry = DateTime.UtcNow.AddMinutes(15);
-
-            await _userRepository.UpdateAsync(user);
-
-            await _userRepository.SaveAsync();
+            await _emailService.GenerateOtpAsync(email);
         }
 
         public async Task ResetPasswordAsync(ResetPasswordDto request)
         {
-            var user = await _userRepository.GetByResetTokenAsync(request.Token);
-
-            if (user == null)
-            {
-                throw new ValidationException("Invalid reset token.");
-            }
-
-            if (user.PasswordResetTokenExpiry < DateTime.UtcNow)
-            {
-                throw new ValidationException("Reset token expired.");
-            }
-
             if (request.NewPassword != request.ConfirmPassword)
             {
                 throw new ValidationException("Passwords do not match.");
             }
 
+            var emailOtp = await _emailService.GetVerifiedOtpAsync(request.Email,request.Otp);
+
+            if (emailOtp == null)
+            {
+                throw new ValidationException("Invalid or expired OTP.");
+            }
+
+            var user = await _userRepository.GetByEmailAsync(request.Email);
+
+            if (user == null)
+            {
+                throw new NotFoundException("User not found.");
+            }
+
             user.Password = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
 
-            user.PasswordResetToken = null;
-
-            user.PasswordResetTokenExpiry = null;
+            emailOtp.IsUsed = true;
 
             await _userRepository.UpdateAsync(user);
 

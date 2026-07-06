@@ -25,5 +25,7 @@ namespace LoginAngularApi.Repository
         Task<UserRegistration?> GetByIdIncludingDeletedAsync(Guid id);
 
         Task<UserRegistration?> GetByResetTokenAsync(string token);
+
+        Task RevokeAllRefreshTokensAsync(Guid userId);
     }
 }

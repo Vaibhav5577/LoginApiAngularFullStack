@@ -1,0 +1,187 @@
+@if (isLoading) {
+
+<div class="loading-container">
+
+    <h2>Loading profile...</h2>
+
+</div>
+
+}
+@else if(profile){
+
+@if (!isEditMode) {
+
+<div class="profile-card">
+
+    <div class="profile-header">
+
+        <div>
+
+            <h2>My Profile</h2>
+
+            <p>Manage your personal information</p>
+
+        </div>
+
+        <button type="button" class="edit-btn" (click)="editProfile()">
+
+            <i class="bi bi-pencil-square"></i>
+
+            Edit Profile
+
+        </button>
+
+    </div>
+
+    <div class="profile-body">
+
+        <div class="profile-item">
+
+            <label>First Name</label>
+
+            <span>{{profile.firstName}}</span>
+
+        </div>
+
+        <div class="profile-item">
+
+            <label>Last Name</label>
+
+            <span>{{profile.lastName}}</span>
+
+        </div>
+
+        <div class="profile-item">
+
+            <label>Email</label>
+
+            <span>{{profile.userEmail}}</span>
+
+        </div>
+
+        <div class="profile-item">
+
+            <label>Mobile Number</label>
+
+            <span>{{profile.mobileNumber}}</span>
+
+        </div>
+
+        <div class="profile-item">
+
+            <label>Role</label>
+
+            <span class="role-badge">
+
+                {{profile.role}}
+
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+}
+
+@else {
+
+<form class="profile-card" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+    <div class="profile-header">
+
+        <div>
+
+            <h2>Edit Profile</h2>
+
+            <p>Update your personal information</p>
+
+        </div>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>First Name</label>
+
+        <input type="text" formControlName="firstName">
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Last Name</label>
+
+        <input type="text" formControlName="lastName">
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Email</label>
+
+        <input type="email" formControlName="userEmail">
+
+        @if(profileForm.controls.userEmail.errors?.['required']
+        && profileForm.controls.userEmail.touched){
+
+        <small class="error-text">
+
+            Email is required
+
+        </small>
+
+        }
+
+        @if(profileForm.controls.userEmail.errors?.['email']
+        && profileForm.controls.userEmail.touched){
+
+        <small class="error-text">
+
+            Please enter a valid email
+
+        </small>
+
+        }
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Mobile Number</label>
+
+        <input type="text" formControlName="mobileNumber">
+
+    </div>
+
+    <div class="action-buttons">
+
+        <button type="submit" class="save-btn">
+
+            Save Changes
+
+        </button>
+
+        <button type="button" class="cancel-btn" (click)="cancelEdit()">
+
+            Cancel
+
+        </button>
+
+    </div>
+
+</form>
+
+}
+
+}
+@else {
+
+<div class="error-container">
+
+    Unable to load profile.
+
+</div>
+
+}

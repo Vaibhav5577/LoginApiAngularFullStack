@@ -38,6 +38,7 @@ namespace LoginAngularApi.Services
                     audience: _jwtSettings.Audience,
                     claims: claims,
                     expires: DateTime.UtcNow.AddMinutes(_jwtSettings.ExpiryMinutes),
+                    //expires: DateTime.UtcNow.AddSeconds(30),
                     signingCredentials: credentials
                 );
 

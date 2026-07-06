@@ -10,10 +10,13 @@ namespace LoginAngularApi.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IUserService _userService;
+        
+        private readonly IEmailService _emailService;
 
-        public AuthController(IUserService userService)
+        public AuthController(IUserService userService, IEmailService emailService)
         {
             _userService = userService;
+            _emailService = emailService;
         }
 
         [HttpPost("register")]
@@ -74,6 +77,27 @@ namespace LoginAngularApi.Controllers
             await _userService.ResetPasswordAsync(request);
 
             return Ok(new { Message = "Password reset successful." } );
+        }
+
+        [HttpPost("send-otp")]
+        public async Task<IActionResult> SendOtp(ForgotPasswordDto request)
+        {
+            await _emailService.GenerateOtpAsync(request.Email);
+
+            return Ok(new { Message = "OTP sent successfully." });
+        }
+
+        [HttpPost("verify-otp")]
+        public async Task<IActionResult> VerifyOtp(VerifyOtpDto request)
+        {
+            var result = await _emailService.VerifyOtpAsync(request.Email,request.Otp);
+
+            if (!result)
+            {
+                return BadRequest(new { Message = "Invalid or expired OTP." });
+            }
+
+            return Ok(new { Message = "OTP verified successfully." });
         }
     }
 }

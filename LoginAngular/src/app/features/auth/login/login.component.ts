@@ -58,14 +58,13 @@ export class LoginComponent {
 
                   this.tokenService.setRefreshToken(response.refreshToken);
 
-                  alert('Login Successful');
+                 
                   this.router.navigate(['/dashboard']);
               },
 
               error: error => {
 
                   console.error(error);
-                  alert('Login Failed');
               }
           });
     }

@@ -6,6 +6,8 @@ import { LoginRequest } from '../models/login-request';
 import { LoginResponse } from '../models/login-response';
 import { ForgotPasswordRequest } from '../models/forgot-password-request';
 import { ResetPasswordRequest } from '../models/reset-password-request';
+import { VerifyOtpRequest } from '../models/VerifyOtpRequest';
+import { RefreshTokenRequest } from '../models/RefreshTokenRequest';
 
 @Injectable({
   providedIn: 'root'
@@ -25,11 +27,20 @@ export class AuthService {
   }
 
   forgotPassword(request : ForgotPasswordRequest){
-        return this.http.post(`${this.apiUrl}/forgot-passowrd`,request);
+        return this.http.post(`${this.apiUrl}/forgot-password`,request);
   }
 
   resetPassword(request: ResetPasswordRequest){
     return this.http.post(`${this.apiUrl}/reset-password`,request);
+  }
+
+  verifyOtp(request: VerifyOtpRequest) {
+    return this.http.post(`${this.apiUrl}/verify-otp`,request);
+  }
+
+
+  refreshToken(request: RefreshTokenRequest){
+    return this.http.post<LoginResponse>(`${this.apiUrl}/refresh-token`,request);
   }
 
 }

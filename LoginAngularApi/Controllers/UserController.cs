@@ -1,4 +1,5 @@
-﻿using LoginAngularApi.DTOs.User;
+﻿using LoginAngularApi.DTOs.Authentication;
+using LoginAngularApi.DTOs.User;
 using LoginAngularApi.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -83,6 +84,38 @@ namespace LoginAngularApi.Controllers
 
             return Ok(new { Message = "Password changed successfully." });
 
+        }
+
+        [Authorize]
+        [HttpPost("change-password/send-otp")]
+        public async Task<IActionResult> SendChangePasswordOtp()
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
+            await _userService.SendChangePasswordOtpAsync(Guid.Parse(userId));
+
+            return Ok(new { Message = "OTP sent successfully." });
+        }
+
+        [Authorize]
+        [HttpPost("change-password/verify-otp")]
+        public async Task<IActionResult> VerifyChangePasswordOtp(VerifyChangePasswordOtpDto request)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
+            await _userService.VerifyChangePasswordOtpAsync(Guid.Parse(userId),request.Otp);
+
+            return Ok(new{ Message = "OTP verified successfully."});
         }
 
         [Authorize(Roles = "Administrator")]

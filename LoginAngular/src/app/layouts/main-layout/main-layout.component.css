@@ -93,3 +93,32 @@
 
     cursor:pointer;
 }
+
+.menu a{
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    transition:0.2s;
+}
+
+.menu a:hover{
+
+    background:#1e293b;
+}
+
+.active-link{
+
+    background:#2563eb;
+}

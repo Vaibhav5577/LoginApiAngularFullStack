@@ -29,7 +29,10 @@ setToken(token: string): void {
 
   clear(): void {
 
-    localStorage.clear();
+    localStorage.removeItem('accessToken');
+
+    localStorage.removeItem('refreshToken');
+
   }
 
   isLoggedIn(): boolean {

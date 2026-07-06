@@ -1,0 +1,192 @@
+.loading-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:300px;
+}
+
+.error-container{
+
+    color:red;
+
+    font-size:18px;
+}
+
+.profile-card{
+
+    background:white;
+
+    max-width:700px;
+
+    padding:30px;
+
+    border-radius:16px;
+
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+
+.profile-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+}
+
+.profile-header h2{
+
+    margin-bottom:6px;
+
+    color:#0f172a;
+}
+
+.profile-header p{
+
+    color:#64748b;
+}
+
+.edit-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+.edit-btn:hover{
+
+    background:#1d4ed8;
+}
+
+.profile-body{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+}
+
+.profile-item{
+
+    border-bottom:1px solid #e5e7eb;
+
+    padding-bottom:16px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.profile-item label{
+
+    font-weight:600;
+
+    color:#64748b;
+}
+
+.role-badge{
+
+    background:#dbeafe;
+
+    color:#1d4ed8;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-size:14px;
+
+    font-weight:600;
+}
+
+.form-group{
+
+    margin-bottom:20px;
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+}
+
+.form-group input{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:10px;
+
+    font-size:15px;
+}
+
+.form-group input:focus{
+
+    outline:none;
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+.action-buttons{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-top:25px;
+}
+
+.save-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+.cancel-btn{
+
+    background:#64748b;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}

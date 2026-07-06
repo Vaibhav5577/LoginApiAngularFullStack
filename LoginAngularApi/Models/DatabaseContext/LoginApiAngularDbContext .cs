@@ -11,11 +11,14 @@ namespace LoginAngularApi.Models.DatabaseContext
 
         public DbSet<RefreshToken> RefreshTokens { get; set; }
 
+        public DbSet<EmailOtp> EmailOtps { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<UserRegistration>().HasKey(x => x.UserId);
 
             modelBuilder.Entity<RefreshToken>().HasKey(x => x.Id);
+
 
             modelBuilder.Entity<UserRegistration>()
                 .HasMany(x => x.RefreshTokens)

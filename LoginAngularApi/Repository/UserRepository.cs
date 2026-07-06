@@ -71,5 +71,15 @@ namespace LoginAngularApi.Repository
         {
             return await _context.Users.FirstOrDefaultAsync(x => x.PasswordResetToken == token && !x.IsDeleted);
         }
+
+        public async Task RevokeAllRefreshTokensAsync(Guid userId)
+        {
+            var tokens = await _context.RefreshTokens.Where(x => x.UserId == userId && !x.IsRevoked).ToListAsync();
+
+            foreach (var token in tokens)
+            {
+                token.IsRevoked = true;
+            }
+        }
     }
 }

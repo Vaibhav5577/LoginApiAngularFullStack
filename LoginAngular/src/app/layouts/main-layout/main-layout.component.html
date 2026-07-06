@@ -10,25 +10,32 @@
 
         <nav class="menu">
 
-            <a routerLink="/app/dashboard">
+            <a routerLink="/dashboard" routerLinkActive="active-link">
+
+                <i class="bi bi-speedometer2"></i>
 
                 Dashboard
 
             </a>
+            <a routerLink="/profile" routerLinkActive="active-link">
 
-            <a routerLink="/app/profile">
+                <i class="bi bi-person"></i>
 
                 Profile
 
             </a>
 
-            <a routerLink="/app/change-password">
+            <a routerLink="/change-password" routerLinkActive="active-link">
+
+                <i class="bi bi-key"></i>
 
                 Change Password
 
             </a>
 
-            <a routerLink="/app/users">
+            <a routerLink="/users" routerLinkActive="active-link">
+
+                <i class="bi bi-people"></i>
 
                 Users
 
@@ -47,7 +54,7 @@
                 Welcome
             </div>
 
-            <button class="logout-btn">
+            <button class="logout-btn" (click)="logout()">
 
                 Logout
 
